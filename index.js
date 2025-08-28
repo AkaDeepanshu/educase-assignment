@@ -22,8 +22,8 @@ app.get("/",(req,res)=>{
   return res.json({
     "success":true,
     "message":"School managment api is running",
-    "GET /api/schools": "Get all schools",
-    "POST /api/schools": "Create a new school"
+    "GET /api/listSchools": "Get all schools",
+    "POST /api/addSchool": "Create a new school"
   })
 })
 

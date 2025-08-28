@@ -10,7 +10,6 @@ A Node.js REST API for managing school data with proximity-based search function
 - Geographic distance calculation using Haversine formula
 - MySQL database with connection pooling
 - SSL support for cloud databases
-- Comprehensive error handling
 - CORS enabled for cross-origin requests
 
 ## Tech Stack
@@ -68,23 +67,10 @@ The server will automatically:
 
 ## API Endpoints
 
-### 1. Health Check
-```
-GET /api/health
-```
-**Response:**
-```json
-{
-  "success": true,
-  "message": "School Management API is running",
-  "timestamp": "2024-01-01T00:00:00.000Z",
-  "version": "1.0.0"
-}
-```
 
-### 2. Add School
+### 1. Add School
 ```
-POST /api/schools/addSchool
+POST /api/addSchool
 ```
 
 **Request Body:**
@@ -119,9 +105,9 @@ POST /api/schools/addSchool
 - `latitude`: Required, number between -90 and 90
 - `longitude`: Required, number between -180 and 180
 
-### 3. List Schools by Proximity
+### 2. List Schools by Proximity
 ```
-GET /api/schools/listSchools?latitude=40.7128&longitude=-74.0060
+GET /api/listSchools?latitude=40.7128&longitude=-74.0060
 ```
 
 **Query Parameters:**
@@ -160,46 +146,6 @@ GET /api/schools/listSchools?latitude=40.7128&longitude=-74.0060
 }
 ```
 
-### 4. Get School by ID
-```
-GET /api/schools/:id
-```
-
-**Response:**
-```json
-{
-  "success": true,
-  "message": "School retrieved successfully",
-  "data": {
-    "id": 1,
-    "name": "Central High School",
-    "address": "123 Main St, Downtown", 
-    "latitude": 40.7128,
-    "longitude": -74.0060,
-    "created_at": "2024-01-01T00:00:00.000Z",
-    "updated_at": "2024-01-01T00:00:00.000Z"
-  }
-}
-```
-
-## Error Responses
-
-All errors follow a consistent format:
-
-```json
-{
-  "success": false,
-  "message": "Error description",
-  "errors": ["Specific error details"] // Only for validation errors
-}
-```
-
-**Common HTTP Status Codes:**
-- `400`: Bad Request (validation errors)
-- `404`: Not Found
-- `409`: Conflict (duplicate school)
-- `500`: Internal Server Error
-
 ## Database Schema
 
 ### Schools Table
@@ -220,9 +166,8 @@ CREATE TABLE schools (
 ## Testing with Postman
 
 1. Import the provided Postman collection
-2. Set the base URL to `http://localhost:8000` (or your deployed URL)
+2. Set the base URL to `http://localhost:8000`
 3. Test the endpoints:
-   - Health check
    - Add a new school
    - List schools with your location coordinates
 
@@ -243,9 +188,6 @@ DB_PASSWORD=your-production-password
 DB_NAME=school_management
 DB_CA_CERT_PATH=./certs/ca.pem  # For SSL connections
 ```
-
-### Docker Support (Optional)
-The application can be containerized using Docker for consistent deployment across environments.
 
 ## Contributing
 
