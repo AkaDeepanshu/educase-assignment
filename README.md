@@ -33,7 +33,7 @@ A Node.js REST API for managing school data with proximity-based search function
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
+git clone https://github.com/AkaDeepanshu/educase-assignment.git
 cd educase-assignment
 ```
 

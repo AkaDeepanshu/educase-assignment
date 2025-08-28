@@ -18,6 +18,14 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use("/api",schoolRoutes);
+app.get("/",(req,res)=>{
+  return res.json({
+    "success":true,
+    "message":"School managment api is running",
+    "GET /api/schools": "Get all schools",
+    "POST /api/schools": "Create a new school"
+  })
+})
 
 // Start server
 const startServer = async () => {
@@ -38,3 +46,5 @@ const startServer = async () => {
 };
 
 startServer();
+
+export default app;
