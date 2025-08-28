@@ -166,7 +166,7 @@ CREATE TABLE schools (
 ## Testing with Postman
 
 1. Import the provided Postman collection
-2. Set the base URL to `http://localhost:8000`
+2. Set the base URL to `https://educase-assignment-ten-chi.vercel.app/`
 3. Test the endpoints:
    - Add a new school
    - List schools with your location coordinates
